@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import HomePage from '@/app/page'
+import { AiWorkbench } from '@/components/sections/ai-workbench'
 import { Experience } from '@/components/sections/experience'
 import { Intro } from '@/components/sections/intro'
 import { NowBuilding } from '@/components/sections/now-building'
@@ -27,7 +28,7 @@ import { elevationFigures } from '@/lib/elevation'
 import { placeGroups } from '@/lib/places'
 import { canLinkLive } from '@/lib/project-page'
 
-// The First Light homepage: one reading column of nine sections, in this order
+// The First Light homepage: one reading column of ten sections, in this order
 // (the direction contract). One describe per section, then the page.
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;')
 
@@ -35,6 +36,7 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').r
 const SECTIONS = [
   ['Intro', <Intro key="intro" />],
   ['NowBuilding', <NowBuilding key="building" />],
+  ['AiWorkbench', <AiWorkbench key="ai" />],
   ['Experience', <Experience key="experience" />],
   ['CaseStudyList', <CaseStudyList key="journals" />],
   ['WorkList', <WorkList key="work" />],
@@ -374,9 +376,9 @@ describe('HomePage', () => {
     </ToastProvider>,
   )
 
-  it('runs the nine sections in the direction contract’s order', () => {
+  it('runs the ten sections in the direction contract’s order', () => {
     const ids = Array.from(html.matchAll(/<section id="([^"]+)"/g)).map((m) => m[1])
-    expect(ids).toEqual(['top', 'building', 'timeline', 'journals', 'work', 'places', 'fork', 'stack', 'contact'])
+    expect(ids).toEqual(['top', 'building', 'ai', 'timeline', 'journals', 'work', 'places', 'fork', 'stack', 'contact'])
   })
 
   it('has one h1', () => {

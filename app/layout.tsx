@@ -45,7 +45,7 @@ export default function RootLayout({
             </a>
             {/* main grows, so on a page shorter than the window (the 404) the footer meets its bottom. */}
             <noscript>
-              <style>{'.theme-toggle{display:none}'}</style>
+              <style>{'.theme-toggle,.motion-toggle{display:none}'}</style>
             </noscript>
             <Scene />
             {/* From 1024px the page sits beside the fixed panel. */}

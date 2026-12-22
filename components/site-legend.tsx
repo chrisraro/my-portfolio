@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useTheme } from 'next-themes'
-import { Briefcase, FileText, Github, Layers, Linkedin, Mail, MapPin, Menu, Moon, BookOpen, Sun, User, UserCheck, Wrench, X, type LucideIcon } from 'lucide-react'
+import { Briefcase, FileText, Github, Layers, Linkedin, Mail, MapPin, Menu, Moon, BookOpen, Pause, Play, Sun, User, UserCheck, Workflow, Wrench, X, type LucideIcon } from 'lucide-react'
 import { contactInfo, ctaLabels, exploreItems, footerContent, heroContent, navigationItems, projects, resumeUrl, servicePages, socialLinks } from '@/lib/data'
 import { BrandMark } from '@/components/brand-mark'
 import { cn } from '@/lib/utils'
@@ -18,6 +18,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/services': Layers,
   '/about': User,
   '/hire': UserCheck,
+  '/#ai': Workflow,
   '/#journals': BookOpen,
   '/#places': MapPin,
   '/#stack': Wrench,
@@ -173,6 +174,32 @@ export function SiteLegend() {
     }
   }, [pathname])
 
+  // The background moves for as long as the page is open, so it has a pause
+  // (WCAG 2.2.2). The choice is kept; globals.css and lib/sky.ts read data-motion.
+  const [paused, setPaused] = useState(false)
+  const applyPaused = (next: boolean) => {
+    setPaused(next)
+    if (next) document.documentElement.dataset.motion = 'paused'
+    else delete document.documentElement.dataset.motion
+  }
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('motion') === 'paused') applyPaused(true)
+    } catch {
+      // Storage is blocked: motion starts on, and the switch still works.
+    }
+  }, [])
+  const switchMotion = () => {
+    applyPaused(!paused)
+    try {
+      localStorage.setItem('motion', paused ? 'on' : 'paused')
+    } catch {
+      // As above: the choice lasts for this page only.
+    }
+  }
+  const motionLabel = paused ? 'Play background motion' : 'Pause background motion'
+  const MotionIcon = paused ? Play : Pause
+
   const switchTheme = (next: 'light' | 'dark') => {
     const root = document.documentElement
     root.classList.add('theme-switching')
@@ -222,8 +249,13 @@ export function SiteLegend() {
         </div>
         <div className="mt-4 border-t border-line pt-4">
           <p className="panel__place px-2 text-sm leading-snug text-muted">{footerContent.base.place}</p>
-          <ul className="mt-3 flex items-center gap-2">
+          <ul className="mt-3 flex items-center justify-between">
             <li>{themeButton('')}</li>
+            <li className="motion-toggle">
+              <button type="button" onClick={switchMotion} aria-label={motionLabel} title={motionLabel} className="press glass-control h-11 w-11">
+                <MotionIcon aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </li>
             <li>
               <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="press glass-control h-11 w-11">
                 <FileText aria-hidden="true" className="h-4 w-4" />
@@ -277,6 +309,12 @@ export function SiteLegend() {
                   </Link>
                 </li>
               ))}
+              <li className="motion-toggle">
+                <button type="button" onClick={switchMotion} className={cn(LINK, 'w-full gap-2')}>
+                  <MotionIcon aria-hidden="true" className="h-4 w-4" />
+                  {motionLabel}
+                </button>
+              </li>
               <li>
                 <a href={resumeUrl} onClick={() => setMenuOpen(false)} className={cn(LINK, 'w-full')}>
                   Résumé

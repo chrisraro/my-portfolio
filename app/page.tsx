@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { JsonLd } from '@/components/json-ld'
+import { AiWorkbench } from '@/components/sections/ai-workbench'
 import { Experience } from '@/components/sections/experience'
 import { Intro } from '@/components/sections/intro'
 import { NowBuilding } from '@/components/sections/now-building'
@@ -22,6 +23,7 @@ export default function HomePage() {
       <JsonLd data={graphFor('/')} />
       <Intro />
       <NowBuilding />
+      <AiWorkbench />
       <Experience />
       <CaseStudyList />
       <WorkList />

@@ -36,6 +36,6 @@ describe('client boundary', () => {
     ]) {
       expect(clientFiles).not.toContain(f)
     }
-    expect(clientFiles, clientFiles.join('\n')).toHaveLength(8)
+    expect(clientFiles, clientFiles.join('\n')).toHaveLength(9)
   })
 })

@@ -9,7 +9,7 @@ and tests check the claims against it.
 
 The design is **First Light** (Portfolio 6.0): Mount Isarog over the Naga plain
 as a fixed pixel land behind every page, with first light rising behind the
-summit as you scroll, fireflies, and a floating panel of liquid glass beside one
+summit as you scroll, fireflies that gather into the marks of the AI tools he uses, and a floating panel of liquid glass beside one
 reading column of compact rows. The site opens at night; the morning theme is one
 switch away. [`DESIGN.md`](DESIGN.md) documents the system as built.
 [`CLAUDE.md`](CLAUDE.md) holds the working rules for editing the codebase.
@@ -104,7 +104,8 @@ app/
   llms.txt/, llms-full.txt/  AI-readable summaries (llmstxt.org), built by lib/llms.ts
 components/
   site-legend.tsx     The floating glass panel (a bar below 1024px)
-  scene.tsx           The land behind every page: Isarog, first light, fireflies
+  scene.tsx           The land behind every page: Isarog, first light, stars, mist
+  sky.tsx             Its canvas: fireflies, AI marks, signals (lib/sky.ts)
   footer.tsx, theme-provider.tsx, json-ld.tsx, brand-mark.tsx
   sections/           One file per homepage section: intro, now-building,
                       experience, work-list, work-with-me, stack-table,
@@ -212,7 +213,7 @@ map to the band, pins counter-scaling so the labels keep their size) and
 panel's highlight follows the pointer and a lozenge glides between its links.
 Project links morph the clicked thumbnail into the project page through view
 transitions. The dawn is the one thing that follows the page's scroll, nothing
-moves for more than five seconds, and reduced motion turns all of it off. Content
+moves for more than five seconds without a pause switch, and reduced motion turns all of it off. Content
 renders visible from the server: the rises are transform only.
 
 ## Testing

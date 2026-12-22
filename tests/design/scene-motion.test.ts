@@ -4,7 +4,8 @@ import { parseCssRules } from '@/tests/helpers/css-rules'
 
 // The scene (components/scene.tsx) is the land fixed behind every page. Its
 // one scroll-follow is first light: .scene-dawn rises with the page on the root
-// scroll timeline. The fireflies twinkle twice and stop (WCAG 2.2.2).
+// scroll timeline. Stars, mist, the sky's canvas and the AI workbench run for as
+// long as the page is open, so each one answers the pause switch (WCAG 2.2.2).
 const css = readFileSync('app/globals.css', 'utf8')
 const rules = parseCssRules(css)
 const NO_PREF = '@media (prefers-reduced-motion: no-preference)'
@@ -46,15 +47,37 @@ describe('first light', () => {
   })
 })
 
-describe('the fireflies', () => {
-  it('twinkle twice then stop, only under no-preference (WCAG 2.2.2)', () => {
-    const twinkle = rules.find((r) => r.selector === '.firefly--twinkle')
-    expect(twinkle?.body).toMatch(/animation:\s*firefly [\d.]+s ease-in-out 2;/)
-    expect(twinkle?.ancestors).toContain(NO_PREF)
+describe('endless motion', () => {
+  const endless = rules.filter((r) => /animation:[^;]*\binfinite\b/.test(r.body))
+  const selectors = endless.flatMap((r) => r.selector.split(',').map((s) => s.trim()))
+
+  it('is the stars, the mist and the workbench, plus the chat’s typing dots while a reply loads', () => {
+    expect(selectors.sort()).toEqual(
+      ['.bench__signal', '.bench__tile::after', '.scene-mist', '.scene-stars::after', '.scene-stars::before', '.typing-dot'].sort(),
+    )
   })
 
-  it('are off below 1536px, where they would land on the wide column', () => {
-    const off = rules.find((r) => r.selector === '.firefly' && r.ancestors.includes('@media (max-width: 1535px)'))
-    expect(off?.body).toMatch(/display:\s*none/)
+  it('runs only under no-preference', () => {
+    for (const r of endless) if (r.selector !== '.typing-dot') expect(r.ancestors, r.selector).toContain(NO_PREF)
+  })
+
+  it('stops, all of it, at the panel’s switch', () => {
+    const held = css.match(/\[data-motion='paused'\][\s\S]*?animation-play-state: paused; \}\s*(?=@media)/)?.[0] ?? ''
+    expect(held).toContain(':is(.scene-mist, .bench__signal)')
+    expect(held).toContain(':is(.scene-stars, .bench__tile)::after')
+    expect(held).toContain('.scene-stars::before')
+    expect(readFileSync('lib/sky.ts', 'utf8')).toContain("root.dataset.motion === 'paused'")
+    const panel = readFileSync('components/site-legend.tsx', 'utf8')
+    // In the panel and in the phone menu.
+    expect(panel.match(/onClick=\{switchMotion\}/g)).toHaveLength(2)
+    expect(panel).toContain('Pause background motion')
+  })
+
+  it('moves by transform and opacity only', () => {
+    for (const name of ['twinkle', 'drift', 'bench-signal', 'bench-light']) {
+      const keys = rules.filter((r) => r.ancestors.includes(`@keyframes ${name}`))
+      expect(keys.length, name).toBeGreaterThan(0)
+      for (const k of keys) expect(k.body.replace(/(transform|opacity):[^;]*;?/g, '').trim(), name).toBe('')
+    }
   })
 })

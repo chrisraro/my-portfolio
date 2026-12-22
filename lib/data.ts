@@ -1,5 +1,5 @@
 import { Project, ProjectPlace, ProjectSector, Skill, SocialLink, ContactInfo, ExperienceItem, EducationItem, Recommendation, GalleryImage, NavigationItem, SECTOR_ORDER } from '@/types'
-import type { AboutPageContent, HirePageContent, ServiceArea, ServicePage, ServicesPageContent } from '@/types'
+import type { AboutPageContent, AiFlow, HirePageContent, ServiceArea, ServicePage, ServicesPageContent } from '@/types'
 import { caseStudies } from '@/lib/case-studies'
 import { isShipped, numberWord } from '@/lib/proof'
 
@@ -398,6 +398,7 @@ export const contactInfo: ContactInfo = {
 
 // The panel's second group: places on the homepage.
 export const exploreItems: NavigationItem[] = [
+  { label: 'AI at work', href: '/#ai' },
   { label: 'Case studies', href: '/#journals' },
   { label: 'Places', href: '/#places' },
   { label: 'Stack', href: '/#stack' },
@@ -442,6 +443,52 @@ export const sectionContent = {
     lines: {
       iskotify: 'A mobile app for Filipino students: scholarship deadlines, AI flashcards and a study companion. I build it alone at Online Creative Solutions; the website is live.',
     } as Record<string, string>,
+  },
+  // The AI workbench: every flow is one the data already states.
+  ai: {
+    title: 'AI at work',
+    flows: [
+      {
+        // experience: ocs-webdev (n8n stack).
+        title: 'The team’s workflows',
+        body: 'The self-hosted n8n stack I set up and run at Online Creative Solutions, for Google Workspace and LLM workflows.',
+        nodes: [
+          { label: 'Google Workspace', marks: ['google'] },
+          { label: 'n8n', marks: ['n8n'] },
+          { label: 'LLMs', icon: 'llm' },
+        ],
+      },
+      {
+        // experience: ocs-webdev (the control panel over MCP).
+        title: 'Client sites over MCP',
+        body: 'The OCS WP Control Panel, a dashboard I built to manage client WordPress sites over MCP.',
+        nodes: [
+          { label: 'Control panel', icon: 'dashboard' },
+          { label: 'MCP', marks: ['mcp'] },
+          { label: 'WordPress sites', marks: ['wordpress'] },
+        ],
+      },
+      {
+        // app/api/chat (Groq); lib/chat-context.ts (the prompt comes from this data).
+        title: 'This site’s assistant',
+        body: 'Ask Chunks about my work. It answers through Groq, from the same content these pages are built on.',
+        nodes: [
+          { label: 'Your question', icon: 'question' },
+          { label: 'Groq', marks: ['groq'] },
+          { label: 'Chunks', icon: 'answer' },
+        ],
+      },
+      {
+        // hirePageContent.howIWork: AI coding tools; this repo's CI.
+        title: 'How the code gets written',
+        body: 'Claude Code, OpenAI’s Codex and Qwen Code are in daily use. Tests and a full build check every push to this site.',
+        nodes: [
+          { label: 'Claude Code, Codex, Qwen Code', marks: ['claude', 'openai', 'qwen'] },
+          { label: 'Tests and build', icon: 'checks' },
+          { label: 'Live site', icon: 'site' },
+        ],
+      },
+    ] as AiFlow[],
   },
   work: { title: 'More work', cta: ctaLabels.allProjects },
   stack: { title: 'Stack', gateways: 'Payment gateways' },

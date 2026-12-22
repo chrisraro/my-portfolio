@@ -24,7 +24,7 @@ development with its website live. Every claim derives from `lib/data.ts` /
 Constraints: WCAG 2.2 AA; status never by colour alone (`StatusBadge`); green
 only for live; ember only for the primary action and the current position;
 glass never on glass and opaque under reduced transparency, more contrast and
-no `backdrop-filter`; nothing moves longer than 5 s; CSS-first motion that is
+no `backdrop-filter`; nothing moves longer than 5 s unless the pause switch stops it; CSS-first motion that is
 progressive enhancement; fewer than 10 client components.
 Replaces: the Isarog Trail Map (Portfolio 5.0). Inspiration for the structure:
 marwieang.com (a floating side panel, one reading column, compact rows, a fixed
@@ -44,7 +44,8 @@ taken from the data, a pin only where a project's own words name the place.
 
 OWN-WORLD: "First Light". A fixed pixel land, Isarog over the Naga plain, four
 dithered layers painted with theme tokens (a dawn, a far ridge, a near plain,
-a lit edge) and a few fireflies. By night, the default, a blue-black sky and a
+a lit edge) under stars and drifting mist, with fireflies that gather into the
+marks of the AI tools he uses and signals running over the plain. By night, the default, a blue-black sky and a
 deep ember glow; by morning, cool pale paper and a peach dawn. One material,
 liquid glass (blur and saturate, a specular edge, a highlight that follows the
 pointer across the panel, a lozenge that glides between links), for what floats
@@ -57,7 +58,7 @@ STORY: The visitor reads the name and "Built in Bicol. Running across the
 Philippines." beside the portrait, sees the two ways in (a business starts a
 project, a hiring manager hires for a role) and three counts that link to what
 they count. Then the page walks the proof in one column: what is in development
-now, where he has worked, the case studies, more work, where the work runs, the
+now, how he works with AI, where he has worked, the case studies, more work, where the work runs, the
 two ways to work together, the stack, and the form. Or they ask Chunks.
 
 FIRST VIEWPORT (1440×900): the glass panel at the left (16rem, full height, its
@@ -74,7 +75,7 @@ FORM: First Light, replacing the Isarog Trail Map (Portfolio 5.0), whose form
 was chosen by Christian on the decision page (sketch:
 `.impeccable/mocks/decision/model-pick.html`):
 seed:03c5f4d98ec3bdbf, IMPECCABLE’S PICK over the rolled Abaca Weave.
-Nine sections, in order: intro, in development, where I've worked, case
+Ten sections, in order: intro, in development, AI at work, where I've worked, case
 studies, more work, where the work runs, work with me, stack, plan the route.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
@@ -93,8 +94,12 @@ glides the map to the band's pins; a pin glides the page to its row), light
 - First light: `.scene-dawn` rises from 96px below its place at 45% opacity to
   full on the root scroll timeline (`scroll(root block)`), inside both gates. It
   is the one scroll-linked element and decoration only.
-- Fireflies: eight 4px squares at the window's edges, shown from 1280px; four of
-  them twinkle twice (2.2 s each) and stop.
+- The sky, one canvas, endless: fireflies wander, gather into an AI tool's mark
+  beside the column, hold 4.6 s and scatter; signals run over the plain. Stars
+  twinkle and mist drifts. Paint over the column is held to a trace.
+- AI at work: a signal crosses each workflow every 4.8 s and lights its nodes.
+- The pause switch (panel foot, phone menu) stops all of the endless motion and
+  is remembered; reduced motion gets one still, the first mark held.
 - Glass: the panel's highlight follows the pointer; the lozenge glides to the
   link the pointer or the keyboard is on and rests on the current page; a row's
   pane fades in under it and its thumbnail zooms to 1.12 inside its frame. Fine

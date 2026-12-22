@@ -1,3 +1,5 @@
+import type { AiMarkId } from '@/lib/ai-marks'
+
 export type ProjectBand = 'Custom systems' | 'Applications' | 'Sites'
 
 // Canonical display order. `Applications` and `Sites` are shown together on the
@@ -129,6 +131,22 @@ export interface Theme {
   name: 'light' | 'dark';
   label: string;
   icon: string;
+}
+
+/** What stands for a node that has no brand mark (components/sections/ai-workbench.tsx). */
+export type AiFlowIcon = 'llm' | 'dashboard' | 'question' | 'answer' | 'checks' | 'site'
+
+export interface AiFlowNode {
+  label: string
+  marks?: AiMarkId[]
+  icon?: AiFlowIcon
+}
+
+/** One workflow in the AI workbench: what runs, and the steps a signal takes. */
+export interface AiFlow {
+  title: string
+  body: string
+  nodes: AiFlowNode[]
 }
 
 export interface NavigationItem {

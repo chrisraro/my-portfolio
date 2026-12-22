@@ -22,6 +22,8 @@ colors:
   land-lit: "oklch(0.9500 0.0150 90)"
   dawn: "oklch(0.8400 0.0950 62)"
   firefly: "oklch(0.7200 0.1300 75)"
+  mist: "oklch(0.9850 0.0060 220)"
+  star: "oklch(0.9000 0.0100 220)"
   bg-night: "oklch(0.1650 0.0160 245)"
   panel-night: "oklch(0.2150 0.0180 245)"
   ink-night: "oklch(0.9550 0.0080 90)"
@@ -42,6 +44,8 @@ colors:
   land-lit-night: "oklch(0.3000 0.0300 235)"
   dawn-night: "oklch(0.5800 0.1400 45)"
   firefly-night: "oklch(0.8600 0.1500 98)"
+  mist-night: "oklch(0.2600 0.0240 240)"
+  star-night: "oklch(0.6200 0.0300 235)"
 typography:
   name:
     fontFamily: "Instrument Sans, Arial, sans-serif"
@@ -197,7 +201,9 @@ The land is Mount Isarog over the Naga plain, drawn in 4px squares and fixed
 behind every page. The page is one reading column of compact rows beside a
 floating panel of glass. As you scroll, first light rises behind the summit; at
 the foot of a page the dawn stands full. It is the one thing on the page that
-follows the scroll, and it is the whole of the site's atmosphere.
+follows the scroll. Around it the night is alive: stars twinkle, mist drifts
+across the mountain, signals run over the plain, and the fireflies gather into
+the marks of the AI tools Christian builds with.
 
 The structure is borrowed from marwieang.com: a floating side panel, one
 reading column, compact rows, a fixed dithered land. Everything that fills it
@@ -258,7 +264,8 @@ pairings in both themes.
 - **Land Near** (`--land-near`): the plain in front of it.
 - **Land Lit** (`--land-lit`): the edge the light catches on the summit and the ridge.
 - **Dawn** (`--dawn`): the glow behind the summit. By night a deep ember, by morning a peach.
-- **Firefly** (`--firefly`): the 4px fireflies.
+- **Firefly** (`--firefly`): the 4px fireflies, the signals over the plain, and the signal and lit node in the AI workbench.
+- **Mist** (`--mist`) and **Star** (`--star`): the banks drifting over the mountain, and the night's stars (hidden by morning).
 - **Shine** (`--shine`, `--shine-a`): white at 0.9 alpha by morning, 0.1 by night; the specular edge and the pointer highlight.
 
 ### Status (never decoration)
@@ -310,7 +317,7 @@ Shadows are ink-hued in both themes (`--shadow-lift`, `--shadow-overlay`), so a 
 
 **The bar.** Below 1024px the panel becomes a 56px pill of the same glass, sticky 12px from the top and no wider than 45rem: the name, the theme switch, and a Menu disclosure (`<details>`, so it opens without JavaScript). The menu panel is opaque paper, never glass on glass. Scroll padding is 5rem at the top and 6rem at the bottom, so the bar and the chat launcher never cover a target.
 
-**The land.** `.scene` is fixed to the window behind everything: four 1-bit masks, 448px tall, repeating across (`.scene-dawn`, `.scene-far`, `.scene-near`, `.scene-lit`), each painted with a land token so the same files serve both themes. From 1024px the land centres on the column, not the window, by an offset of half the panel.
+**The land.** `.scene` is fixed to the window behind everything: seven 1-bit masks, 448px tall, repeating across (two of stars, `.scene-mist`, `.scene-dawn`, `.scene-far`, `.scene-near`, `.scene-lit`), each painted with a land token so the same files serve both themes. From 1024px the land centres on the column, not the window, by an offset of half the panel.
 
 **Rows.** Work is a list of rows, not a grid of cards: a thumbnail (8rem wide, 8:5, the top of the real site; a lock where there is no public screen), the name with its status, one line, and the kind of client. Rows are separated by a hairline and one link each.
 
@@ -351,6 +358,9 @@ A pane of glass, 16rem wide. Two lists share one lozenge each (`.lozenge`): a 44
 ### Rows (`ProjectRow`, `.row`)
 One project, one link. Hover slides a pane of glass under the row (wider than the text, 6% ink with a top highlight) and zooms the thumbnail inside its frame; focus gets the same pane with no travel. The name carries `StatusBadge`; the kind of client sits at the right from 640px.
 
+### AI at work (`AiWorkbench`, `.bench`)
+Four workflows on one sheet of panel paper with a dotted ground, like an n8n editor's canvas: a name and two lines on the left, three nodes and two dotted wires on the right (stacked on a phone). A node is a 56px tile holding a tool's mark in ink (`AiMark`, `lib/ai-marks.ts`) or a lucide icon, its name always written under it. A signal crosses the wires in turn and each node lights as it lands. Every flow is one the rest of the data states. It appears on the homepage and on the AI automation page.
+
 ### In development (`NowBuilding`, `.banner`)
 A project in development is one wide banner of glass: its status, name and a line on the left, its real site cropped into the right side behind a mask that fades it into the glass, and the live address beside the link to its page. Nothing renders when nothing is in development.
 
@@ -384,13 +394,16 @@ Tokens live in `lib/motion-tokens.ts` and are mirrored as CSS variables: `--dur-
 
 - **Rise.** On load, once, the homepage's three lines of copy (the name, the headline, the subheadline) lift 16px into place, 70ms apart on `--dur-slow` (`.rise`). Rows lift 24px into place as they scroll in, on a view timeline (`.rise-in`, `entry 0%` to `entry 100%`). Transform only; the server HTML is the finished page.
 - **Light.** `.scene-dawn` climbs from 96px below its place, at 45% opacity, to full, on the root scroll timeline: the dawn follows the page to its end. It is a background decoration and the single scroll-linked element; it needs `animation-timeline: scroll()` and is static (fully risen) elsewhere.
-- **Fireflies.** Eight 4px squares sit at the page's edges; from 1280px they show, and four of them twinkle twice (2.2s each) and stop. Below 1280px they are hidden.
+- **The sky** (`components/sky.tsx`, `lib/sky.ts`). One canvas of 4px squares, 30 frames a second, loaded when the page is idle. Fireflies drift at the page's edges, gather into a mark beside the column (Claude, OpenAI, n8n, MCP, Groq, Qwen, in turn), hold for 4.6s and scatter; they keep clear of the pointer. Signals run along three dotted traces over the plain. Over the text column the paint drops to a tenth (a quarter on a phone), and a mark is drawn only where the open edge has room for it.
+- **Stars and mist.** Two sets of stars twinkle in turn over 7s and thin out behind the text; the mist drifts one 2560px tile in 150s.
+- **Workbench.** A signal crosses each lane every 4.8s, the lanes out of step; it rests while off screen.
+- **The pause switch.** A button at the panel's foot and in the phone menu sets `data-motion="paused"` on the root and is remembered. It stops the sky, the stars, the mist and the workbench together.
 - **Glass.** The pointer highlight follows the pointer across the panel; the lozenge glides on `--dur-normal`; a row's pane fades and settles on `--dur-fast` and `--dur-normal`, its thumbnail zooming 1.12 on `--dur-slow`. Fine pointer and no-preference only.
 - **Disclosures.** A role's full list opens to its height (`interpolate-size`) where supported.
 - **Pan.** On `/projects` a legend key glides the map to the band's pins (`.map-pan`, `--pan-x/--pan-y/--pan-s` from `lib/map-pan.ts`, `--dur-slow`); a pin glides the page to its row.
 - **View transitions.** A filter change glides rows and band headings to their new places while the map pans; a project link morphs the clicked thumbnail into the project page's screenshot while the rest cross-fades. Feature-detected, off under reduced motion, plain links without JavaScript.
 - **Hover.** `.lift-card` (a linked screenshot on a project page): lift 2px, border to ink, screenshot to 1.02 inside its clipping frame, the lift shadow faded in. Keyboard focus gets the ink border with no travel.
-- **Bounds.** Nothing moves for more than five seconds: the live pulse fades twice (2.4s each) and stops; the fireflies twinkle for 4.4s and stop; the typing dots and the sending spinner run only while a request is pending. No count-ups, no parallax, no loops.
+- **Bounds.** Motion that ends, ends within five seconds. Motion that does not (the stars, the mist, the sky, the AI workbench) answers the pause switch (WCAG 2.2.2). The live pulse fades twice (2.4s each) and stops; the typing dots and the sending spinner run only while a request is pending. No count-ups, no parallax.
 - **Reduced motion.** `.rise`, `.rise-in` and the dawn are off and in place at first paint; hover transforms go while colours, borders and underlines still change instantly; view transitions are zeroed; the pulse is removed; every other animation and transition collapses to one near-instant iteration.
 
 ## Do's and Don'ts
@@ -415,4 +428,4 @@ Tokens live in `lib/motion-tokens.ts` and are mirrored as CSS variables: `--dur-
 - **Don't** fake a screenshot for an auth-gated or internal project.
 - **Don't** pin a place a project's own words do not name.
 - **Don't** claim products of Christian's own: the work is client work and Online Creative Solutions projects, and the copy says whose.
-- **Don't** let anything but the dawn follow the page's scroll, or any motion run for more than five seconds.
+- **Don't** let anything but the dawn follow the page's scroll, or any motion run past five seconds without answering the pause switch.

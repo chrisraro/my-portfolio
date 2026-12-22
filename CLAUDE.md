@@ -21,7 +21,7 @@ Resend (email)
 - Thumbnails: `npm run capture [id ...]`; full-page preview shots: `npm run capture -- --full [id ...]`
 - Embeddability: `npm run check:embeds` (manual; hits the live internet, never in CI)
 - Resume PDF: `npm run resume`
-- The land: `node scripts/build-scene.mjs` (one-off; draws Mount Isarog over the Naga plain as four seeded one-bit masks in `public/assets/scene/`, which `app/globals.css` paints with theme tokens; a rerun writes the same bytes; commit the result)
+- The land: `node scripts/build-scene.mjs` (one-off; draws Mount Isarog over the Naga plain with its stars and mist as seven seeded one-bit masks in `public/assets/scene/`, which `app/globals.css` paints with theme tokens; a rerun writes the same bytes; commit the result)
 - Map outline: `node scripts/build-ph-outline.mjs` (one-off; Node 22.18+; rewrites `lib/ph-outline.ts` from Natural Earth via the `world-atlas` and `topojson-client` devDependencies; commit the result)
 
 `capture` and `resume` drive system Chrome/Edge via hardcoded Windows paths (`puppeteer-core`).
@@ -82,7 +82,7 @@ environment variables set.
 ## Project Structure
 
 ```
-app/                 App Router: layout.tsx (font, providers, the land, the panel, chrome), page.tsx (homepage: nine sections in one column), not-found.tsx (the 404, "No page here"), robots.ts (names Googlebot, OAI-SearchBot, Claude-SearchBot and PerplexityBot; every crawler, AI training crawlers included, allowed outside /api/), sitemap.ts (every route in lib/site-routes.ts)
+app/                 App Router: layout.tsx (font, providers, the land, the panel, chrome), page.tsx (homepage: ten sections in one column), not-found.tsx (the 404, "No page here"), robots.ts (names Googlebot, OAI-SearchBot, Claude-SearchBot and PerplexityBot; every crawler, AI training crawlers included, allowed outside /api/), sitemap.ts (every route in lib/site-routes.ts)
 app/services/        /services (the three services, then the form) and services/[slug]/ (one page per service, statically generated: the answer, question-style sections, a comparison where the data holds one, the proving projects as rows, the form)
 app/about/           /about (a Read page): story, the dated route, the six field photos, the four attributed quotes, résumé
 app/hire/            /hire: résumé, email, stack by depth, at a glance, how I work, the full work history, the form
@@ -94,8 +94,8 @@ app/api/chat/        Groq-backed chat endpoint
 app/api/contact/     Resend-backed contact endpoint
 app/projects/        The whole inventory as rows by band and a map of the same data, filtered by ?band= (legend key), the map panning to the band
 app/projects/[slug]/ One page per project, statically generated (generateStaticParams over every slug)
-components/          site-legend.tsx (the glass panel; a bar below 1024px), scene.tsx (the land behind every page), footer.tsx, brand-mark.tsx, theme-provider.tsx, json-ld.tsx (renders a JSON-LD <script> from lib/structured-data.ts)
-components/sections/ Homepage sections, in page order: intro, now-building (projects in development), experience (where I've worked), work-list (CaseStudyList, then WorkList), work-with-me (Places, then WorkWithMe: both exports), stack-table, plan-the-route
+components/          site-legend.tsx (the glass panel; a bar below 1024px), scene.tsx (the land behind every page), sky.tsx (its canvas), footer.tsx, brand-mark.tsx, theme-provider.tsx, json-ld.tsx (renders a JSON-LD <script> from lib/structured-data.ts)
+components/sections/ Homepage sections, in page order: intro, now-building (projects in development), ai-workbench (AI at work: workflows as nodes and wires; also on /services/ai-automation), experience (where I've worked), work-list (CaseStudyList, then WorkList), work-with-me (Places, then WorkWithMe: both exports), stack-table, plan-the-route
 components/map/      philippines-outline, pin (Pin, PlaceGlyph, PLACE_MARK, LABELS), map-key.tsx (MapKey: the dot and the ring), spot-height (SpotHeight), place-map: the map SVG primitives
 components/ui/       Primitives: grid.ts (SECTION, SECTION_WIDE), page-intro, work-history, status-badge, section-heading (SectionHeading, ListHeading), survey-plate, trail-link, project-row, project-shot, legend-filter, live-preview, no-preview-tag, view-transitions (client island), chat-widget, toaster, image-lightbox
 components/case-study/ project-header, read-spread, project-screenshots, project-summary, case-study-body (the trail journal) — /projects/[slug]'s parts
@@ -103,6 +103,8 @@ lib/data.ts          Single source of truth for ALL portfolio content, including
 lib/case-studies.ts  Flagship case studies (lib/data.ts is the primary content source; this is the second)
 lib/project-page.ts  Server-only helpers for /projects/[slug] and screenshots: fullShotFor, hasFullShot, isEmbeddable, … (reads the filesystem — never import from a client component)
 lib/embeddable.json  Which live sites allow framing, written by `npm run check:embeds`; read by isEmbeddable()
+lib/sky.ts           The sky's canvas: fireflies that gather into AI marks, signals over the plain; loaded when idle
+lib/ai-marks.ts      Brand marks as single-colour paths (Claude, OpenAI, n8n, MCP, Groq, Qwen, Google, WordPress), drawn by components/ui/ai-mark.tsx
 lib/motion-tokens.ts Durations, easings, distances, springs (mirrored as --dur-* / --ease-* in globals.css)
 lib/view-transition.ts Pure click rules and transition names for components/ui/view-transitions.tsx
 lib/motion-features.ts, lib/motion-dom-animation.ts  Lazy-load motion's domAnimation features for <LazyMotion>
@@ -121,7 +123,7 @@ lib/utils.ts         cn(), extractDomain
 types/index.ts       Every shared interface — Project, Skill, ExperienceItem, …
 tests/               content/, design/, components/ (Vitest); tests/helpers/ holds shared test helpers (privacy.ts, json-ld.ts, css-rules.ts)
 scripts/             Puppeteer and network utilities: capture-screenshots, check-embeds, verify-urls, build-resume; build-scene (the land) and build-ph-outline (the map), both one-off; scripts/lib/ (inventory reader, embeddability check)
-public/assets/       images/{about,gallery,projects}, resume/, scene/ (the land's four masks, written by scripts/build-scene.mjs)
+public/assets/       images/{about,gallery,projects}, resume/, scene/ (the land's seven masks, written by scripts/build-scene.mjs)
 ```
 
 ## Content Changes
@@ -302,14 +304,15 @@ client; one link). What fills the thumbnail and the project page's frame:
 - Read pages (`/services`, a service page, `/about`, `/hire`) open with `PageIntro` (the h1, the answer in ink, the updated date, the actions) and end in `PlanTheRoute`, except `/about`, which ends in links.
 - Shadows: none in the column at rest. `shadow-lift` only while a linked screenshot is lifted (a pseudo-element faded in by opacity: never animate `box-shadow`); `shadow-overlay`, ink-hued in both themes, for glass, the dialog, chat and toasts.
 - The land is behind everything and under a scrim (`.scene-scrim`): no word sits on the bare land. The masks in `public/assets/scene/` are colourless; `globals.css` paints them with the land tokens. Redraw them with `node scripts/build-scene.mjs`, never by hand.
-- Off-screen work: `.defer-render` (`content-visibility: auto`) exists, but no homepage section carries it now; never put it on a section whose content paints outside its box (a lifted shadow would clip). `ProjectShot` frames skip rendering until near the viewport (`.project-shot__frame`).
+- Off-screen work: `.defer-render` (`content-visibility: auto`) exists, and only the AI workbench carries it; never put it on a section whose content paints outside its box (a lifted shadow would clip). `ProjectShot` frames skip rendering until near the viewport (`.project-shot__frame`).
 
 ## Client/Server Boundary
 
-Components are server components by default. Only these eight are client
+Components are server components by default. Only these nine are client
 components (`grep -rl "^'use client'" app components`):
-`components/site-legend.tsx` (the glass panel and the phone bar: theme toggle, the lozenge that follows the pointer and focus, the pointer highlight, the phone menu below 1024px (a `<details>` disclosure it closes on a route change, Escape, a press outside or a followed link), in-page jump fix),
+`components/site-legend.tsx` (the glass panel and the phone bar: theme toggle, the lozenge that follows the pointer and focus, the pointer highlight, the motion pause switch, the phone menu below 1024px (a `<details>` disclosure it closes on a route change, Escape, a press outside or a followed link), in-page jump fix),
 `components/theme-provider.tsx`,
+`components/sky.tsx` (the scene's canvas),
 `components/sections/plan-the-route.tsx` (form; its "Ask Chunks" opens the chat through `CHAT_OPEN_EVENT`),
 `components/ui/chat-widget.tsx`,
 `components/ui/image-lightbox.tsx`,
@@ -338,7 +341,7 @@ Motion is CSS plus the installed `motion` library; no other animation library.
   `.tsx` file (`tests/design/no-inline-motion.test.ts`); a literal 0 is allowed.
 - **CSS first.** The rises, the dawn, the glass, the row hover and the hover
   grammar are all CSS in `globals.css`. Animate transform (and, for the
-  decorative dawn and fireflies, opacity); a shadow is a pseudo-element whose
+  decorative dawn and stars, opacity); a shadow is a pseudo-element whose
   opacity fades.
 - **Rise (`.rise`):** the intro's three lines of copy, on load, once, 16px,
   `--dur-slow`, `--stagger-line` apart (`--i` on each line), no-preference only.
@@ -355,8 +358,16 @@ Motion is CSS plus the installed `motion` library; no other animation library.
   opacity to full on `scroll(root block)`, inside `@supports (animation-timeline:
   scroll())` and no-preference. It is the one scroll-linked element, a
   background decoration; do not add another.
-- **Fireflies (`.firefly`):** eight 4px squares in `components/scene.tsx`, shown
-  from 1280px; the four marked `twinkle` fade twice (2.2 s each) and stop.
+- **The sky (`components/sky.tsx`, `lib/sky.ts`):** one canvas of 4px squares at
+  30fps, imported when idle. Fireflies wander, gather into an AI tool's mark
+  beside the column (`SKY_MARKS`, only tools the data names), hold and scatter;
+  signals run along three traces on the plain. `columnAlpha` holds paint over
+  the text to a trace. Stars (`.scene-stars`) and mist (`.scene-mist`) are CSS.
+- **AI workbench (`.bench`):** a signal crosses each lane every 4.8 s and lights
+  each node; `.defer-render` rests it off screen.
+- **Pause switch:** `data-motion="paused"` on `<html>`, set in
+  `components/site-legend.tsx` and kept in localStorage. Any new endless motion
+  must stop on it (`tests/design/scene-motion.test.ts`).
 - **Glass in motion:** the panel's highlight follows the pointer (`followPointer`
   in `components/site-legend.tsx`); `.lozenge` glides on `--dur-normal` to the link
   the pointer or the keyboard is on; `.row::before` is the pane that fades in
@@ -387,11 +398,11 @@ Motion is CSS plus the installed `motion` library; no other animation library.
   `useAnimate` (`no-framer-motion` and `performance` tests). Dialogs use
   `AnimatePresence`; LivePreview's width toggle is a WAAPI `scaleX` with token
   timing.
-- **Nothing moves for more than five seconds** (WCAG 2.2.2). The live pulse
-  (`.live-pulse`, only in `StatusBadge`) fades twice (2.4 s each) and stops; the
-  fireflies twinkle for 4.4 s and stop. The chat typing dots (`.typing-dot`) and
+- **Nothing moves for more than five seconds unless the pause switch stops it**
+  (WCAG 2.2.2). The live pulse
+  (`.live-pulse`, only in `StatusBadge`) fades twice (2.4 s each) and stops. The chat typing dots (`.typing-dot`) and
   the "Sending" spinner run only while a request is pending. No count-ups,
-  parallax or continuous animation.
+  or parallax.
 - **Reduced motion:** the gates switch off every rise; the `reduce` block resets
   `.rise`, `.rise-in` and the dawn explicitly (in place, fully risen); the row
   pane, the lozenge's glide and the pins' glide go; hover transforms go (colour,

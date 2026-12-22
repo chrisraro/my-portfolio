@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { JsonLd } from '@/components/json-ld'
+import { AiWorkbench } from '@/components/sections/ai-workbench'
 import { PlanTheRoute } from '@/components/sections/plan-the-route'
 import { SECTION } from '@/components/ui/grid'
 import { PageIntro } from '@/components/ui/page-intro'
@@ -115,6 +116,12 @@ export default function ServicePage({ params }: ServicePageProps) {
         ))}
         {service.comparison && <Comparison comparison={service.comparison} />}
       </div>
+
+      {service.slug === 'ai-automation' && (
+        <div className="pb-20">
+          <AiWorkbench link={false} />
+        </div>
+      )}
 
       <section aria-labelledby="proof-title" className={SECTION}>
         <SectionHeading id="proof-title" title={proof.title} />

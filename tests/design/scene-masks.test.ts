@@ -4,11 +4,12 @@ import { createElement } from 'react'
 import { describe, expect, it } from 'vitest'
 import { Scene } from '@/components/scene'
 
-// The land fixed behind every page is four one-bit PNG masks that theme
+// The land fixed behind every page is seven one-bit PNG masks that theme
 // tokens colour (scripts/build-scene.mjs writes them, components/scene.tsx
 // stacks them, app/globals.css paints them). Colour is never baked in, so the
 // whole scene costs a few KB for both themes.
 const LAYERS = ['dawn', 'far', 'near', 'lit'] as const
+const MASKS = [...LAYERS, 'stars', 'stars-late', 'mist'] as const
 const css = readFileSync('app/globals.css', 'utf8')
 const maskPath = (name: string) => `public/assets/scene/${name}.png`
 const BUDGET = 20 * 1024
@@ -24,7 +25,7 @@ function pngHeader(path: string) {
 }
 
 describe('the scene masks', () => {
-  it.each(LAYERS)('%s.png exists, is a PNG, 2560 by 448 and one bit deep', (name) => {
+  it.each(MASKS)('%s.png exists, is a PNG, 2560 by 448 and one bit deep', (name) => {
     expect(existsSync(maskPath(name))).toBe(true)
     const h = pngHeader(maskPath(name))
     expect(h.signature).toBe('89504e470d0a1a0a')
@@ -33,7 +34,7 @@ describe('the scene masks', () => {
   })
 
   it('weigh under 20 KB in all', () => {
-    const total = LAYERS.reduce((sum, name) => sum + statSync(maskPath(name)).size, 0)
+    const total = MASKS.reduce((sum, name) => sum + statSync(maskPath(name)).size, 0)
     expect(total).toBeGreaterThan(0)
     expect(total).toBeLessThan(BUDGET)
   })
@@ -41,7 +42,7 @@ describe('the scene masks', () => {
   it('are written by scripts/build-scene.mjs, into public/assets/scene', () => {
     const folder = readFileSync('scripts/build-scene.mjs', 'utf8')
     expect(folder).toContain("const OUT = 'public/assets/scene'")
-    for (const name of LAYERS) expect(folder, name).toContain(name)
+    for (const name of MASKS) expect(folder, name).toContain(name)
   })
 })
 
@@ -55,14 +56,18 @@ describe('the scene', () => {
     expect(css).toMatch(/\.scene-layer \{[^}]*height:\s*448px[^}]*mask:[^;]*2560px 448px repeat-x/)
   })
 
-  it('stacks the four layers, a scrim and the fireflies, hidden from assistive technology', () => {
+  it('stacks the four layers, a scrim, the stars, the mist and the sky, hidden from assistive technology', () => {
     const html = renderToStaticMarkup(createElement(Scene))
     expect(html).toMatch(/^<div aria-hidden="true" class="scene">/)
     const order = LAYERS.map((n) => html.indexOf(`scene-layer scene-${n}`))
     expect(order.every((i) => i > -1)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(html.indexOf('scene-scrim')).toBeGreaterThan(order[3])
-    expect(html).toContain('class="firefly')
+    // Stars at the back, mist between the mountain and the plain, the sky's canvas over all.
+    expect(html.indexOf('scene-stars')).toBeLessThan(order[0])
+    expect(html.indexOf('scene-mist')).toBeGreaterThan(order[1])
+    expect(html.indexOf('scene-mist')).toBeLessThan(order[2])
+    expect(html.indexOf('<canvas class="scene-sky"')).toBeGreaterThan(html.indexOf('scene-scrim'))
   })
 
   it('sits behind the page and never takes a click', () => {

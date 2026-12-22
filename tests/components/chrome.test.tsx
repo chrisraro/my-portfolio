@@ -40,8 +40,8 @@ describe('legend navigation', () => {
     ])
   })
 
-  it('adds the homepage’s own places as a second group: case studies, places, stack', () => {
-    expect(exploreItems.map((i) => i.href)).toEqual(['/#journals', '/#places', '/#stack'])
+  it('adds the homepage’s own places as a second group: AI at work, case studies, places, stack', () => {
+    expect(exploreItems.map((i) => i.href)).toEqual(['/#ai', '/#journals', '/#places', '/#stack'])
     const panel = html.slice(0, html.indexOf('lg:hidden'))
     expect(panel).toContain('<nav aria-label="On the homepage"')
     for (const item of exploreItems) expect(panel, item.label).toContain(`href="${item.href}"`)

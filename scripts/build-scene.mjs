@@ -1,5 +1,5 @@
-// Draws the landscape behind the site: Mount Isarog over the Naga plain, as
-// four one-bit PNG masks in public/assets/scene/. Colour is never baked in:
+// Draws the landscape behind the site: Mount Isarog over the Naga plain, its
+// stars and its mist, as seven one-bit PNG masks in public/assets/scene/. Colour is never baked in:
 // app/globals.css paints each mask with a theme token, so day and night share
 // the files. One-off; run `node scripts/build-scene.mjs` and commit the result.
 //
@@ -87,7 +87,19 @@ for (let i = 0; i < 22; i++) {
     palms.add(`${(x + dx + CELLS_X) % CELLS_X},${base + tall + dy}`)
 }
 
+// Loose stars in two sets, so they can twinkle in turn.
+const starField = (seed) => grid((x, h) => hash(x * 131 + h, seed) > 0.9975)
+
 const layers = {
+  stars: starField(101),
+  'stars-late': starField(103),
+  // Banks of mist lying across the mountain's shoulders.
+  mist: grid((x, h, y) => {
+    const middle = 45 + (noise(x, 6, 111) - 0.5) * 22
+    const bank = Math.exp(-Math.pow((h - middle) / (4 + noise(x, 9, 113) * 9), 2))
+    const gaps = Math.max(0, fbm(x + h * 2.5, 7, 115) - 0.4) * 2.6
+    return bank * gaps > threshold(x, y)
+  }),
   // First light behind the summit: a dithered half disc.
   dawn: grid((x, h, y) => {
     const r = Math.hypot((x - PEAK - 6) / 1.9, (h - 58) * 1.7)

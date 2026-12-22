@@ -121,4 +121,4 @@ client logos; products of Christian's own.
 
 WCAG 2.2 AA. Status is never conveyed by colour alone. Glass goes opaque under
 reduced transparency and more contrast. Motion respects
-`prefers-reduced-motion`, and nothing animates for more than five seconds.
+`prefers-reduced-motion`, and nothing animates for more than five seconds unless the pause switch stops it.
