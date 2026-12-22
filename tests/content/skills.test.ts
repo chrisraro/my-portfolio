@@ -16,9 +16,9 @@ const CUT_IDS = [
 ]
 
 describe('skills', () => {
-  it('stays within the 12 to 21 range (15 plus the six AI and deployment tools Christian added)', () => {
+  it('stays within the 12 to 23 range (15 plus the eight AI and deployment tools Christian added)', () => {
     expect(skills.length).toBeGreaterThanOrEqual(12)
-    expect(skills.length).toBeLessThanOrEqual(21)
+    expect(skills.length).toBeLessThanOrEqual(23)
   })
 
   it('carries none of the cut entries', () => {
@@ -41,7 +41,7 @@ describe('skills', () => {
 
   it('lists the AI and automation tools, and Render under Tools & DevOps', () => {
     const ai = skills.filter((s) => s.category === 'AI & automation').map((s) => s.name)
-    expect(ai).toEqual(['Claude Code', 'Codex', 'Qwen Code', 'n8n', 'Groq / LLM APIs'])
+    expect(ai).toEqual(['Claude Code', 'Codex', 'Qwen Code', 'Gemini', 'Hermes Agent', 'n8n', 'Groq / LLM APIs'])
     expect(skills.find((s) => s.id === 'render')).toMatchObject({ name: 'Render', category: 'Tools & DevOps' })
   })
 

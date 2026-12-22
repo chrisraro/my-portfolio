@@ -142,6 +142,13 @@ export interface AiFlowNode {
   icon?: AiFlowIcon
 }
 
+/** A tool listed under the workflows; a mark too detailed to inline is a file. */
+export interface AiTool {
+  name: string
+  mark?: AiMarkId
+  markFile?: string
+}
+
 /** One workflow in the AI workbench: what runs, and the steps a signal takes. */
 export interface AiFlow {
   title: string

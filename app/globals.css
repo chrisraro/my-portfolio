@@ -631,6 +631,25 @@
 	background: oklch(var(--panel));
 	box-shadow: 0 0 0 6px oklch(var(--panel));
 }
+.bench__also {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	border-top: 1px solid oklch(var(--line));
+	border-radius: 0 0 var(--radius) var(--radius);
+	background: oklch(var(--panel));
+	box-shadow: inset 0 0 0 1px oklch(var(--line-strong) / 0.6);
+	padding: 1rem 1.25rem;
+}
+/* A mark kept as a file, painted in the text colour. */
+.bench__mark {
+	width: 1.75rem;
+	height: 1.75rem;
+	background: currentColor;
+	-webkit-mask: var(--mark) center / contain no-repeat;
+	mask: var(--mark) center / contain no-repeat;
+}
 .bench__flow {
 	display: grid;
 	grid-template-columns: 5.5rem 1fr 5.5rem 1fr 5.5rem;
@@ -691,6 +710,7 @@
 	background: oklch(var(--firefly));
 }
 @media (min-width: 640px) {
+	.bench__also { padding-inline: 1.5rem; }
 	.bench__lane {
 		grid-template-columns: 1fr 21rem;
 		align-items: center;

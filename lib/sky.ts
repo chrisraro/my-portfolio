@@ -5,7 +5,7 @@ import { aiMarks, type AiMarkId } from '@/lib/ai-marks'
 // signals run along dotted traces over the plain. Everything is 4px squares in
 // theme tokens, like the land. The maths up to startSky is pure and tested.
 export const CELL = 4
-export const SKY_MARKS: AiMarkId[] = ['claude', 'openai', 'n8n', 'mcp', 'groq', 'qwen']
+export const SKY_MARKS: AiMarkId[] = ['claude', 'openai', 'n8n', 'mcp', 'groq', 'qwen', 'gemini']
 
 /** Seconds in one mark's turn: wander, gather, hold, scatter. */
 export const TURN = { wander: 3, gather: 2.2, hold: 4.6, scatter: 2 }

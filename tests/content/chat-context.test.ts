@@ -14,7 +14,7 @@ const REMOVED_THIRD_PARTY_NAMES = ['Coolkicks', 'Rami', 'Frankie']
 describe('chat portfolio context', () => {
   it('names the AI and automation tools', () => {
     const block = buildPortfolioContext().split('TECHNICAL SKILLS:')[1].split('WORK EXPERIENCE:')[0]
-    expect(block).toContain('AI & automation: Claude Code, Codex, Qwen Code, n8n, Groq / LLM APIs')
+    expect(block).toContain('AI & automation: Claude Code, Codex, Qwen Code, Gemini, Hermes Agent, n8n, Groq / LLM APIs')
   })
 
   const context = buildPortfolioContext()

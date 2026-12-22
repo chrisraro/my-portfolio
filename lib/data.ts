@@ -1,5 +1,5 @@
 import { Project, ProjectPlace, ProjectSector, Skill, SocialLink, ContactInfo, ExperienceItem, EducationItem, Recommendation, GalleryImage, NavigationItem, SECTOR_ORDER } from '@/types'
-import type { AboutPageContent, AiFlow, HirePageContent, ServiceArea, ServicePage, ServicesPageContent } from '@/types'
+import type { AboutPageContent, AiFlow, AiTool, HirePageContent, ServiceArea, ServicePage, ServicesPageContent } from '@/types'
 import { caseStudies } from '@/lib/case-studies'
 import { isShipped, numberWord } from '@/lib/proof'
 
@@ -374,6 +374,8 @@ export const skills: Skill[] = [
   { id: 'claude-code', name: 'Claude Code', icon: 'claude-code', category: 'AI & automation' },
   { id: 'codex', name: 'Codex', icon: 'codex', category: 'AI & automation' },
   { id: 'qwen-code', name: 'Qwen Code', icon: 'qwen-code', category: 'AI & automation' },
+  { id: 'gemini', name: 'Gemini', icon: 'gemini', category: 'AI & automation' },
+  { id: 'hermes-agent', name: 'Hermes Agent', icon: 'hermes-agent', category: 'AI & automation' },
   { id: 'n8n', name: 'n8n', icon: 'n8n', category: 'AI & automation' },
   { id: 'groq-llm-apis', name: 'Groq / LLM APIs', icon: 'groq-llm-apis', category: 'AI & automation' },
   { id: 'docker', name: 'Docker', icon: 'docker', category: 'Tools & DevOps' },
@@ -489,6 +491,14 @@ export const sectionContent = {
         ],
       },
     ] as AiFlow[],
+    // skills: AI & automation; in use, but part of no flow above.
+    also: {
+      label: 'Also in use',
+      tools: [
+        { name: 'Gemini', mark: 'gemini' },
+        { name: 'Hermes Agent', markFile: '/assets/marks/hermes.svg' },
+      ] as AiTool[],
+    },
   },
   work: { title: 'More work', cta: ctaLabels.allProjects },
   stack: { title: 'Stack', gateways: 'Payment gateways' },

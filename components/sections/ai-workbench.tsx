@@ -68,6 +68,16 @@ export function AiWorkbench({ link = true }: { link?: boolean }) {
             </ol>
           </li>
         ))}
+        <li className="bench__also">
+          <span className="text-muted">{ai.also.label}</span>
+          {ai.also.tools.map((tool) => (
+            <span key={tool.name} className="inline-flex items-center gap-2 text-ink">
+              {tool.mark && <AiMark id={tool.mark} className="h-5 w-5" />}
+              {tool.markFile && <span aria-hidden="true" className="bench__mark" style={{ '--mark': `url('${tool.markFile}')` } as CSSProperties} />}
+              {tool.name}
+            </span>
+          ))}
+        </li>
       </ul>
       {link && service && (
         <div className="mt-4">

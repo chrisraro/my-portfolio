@@ -104,7 +104,7 @@ lib/case-studies.ts  Flagship case studies (lib/data.ts is the primary content s
 lib/project-page.ts  Server-only helpers for /projects/[slug] and screenshots: fullShotFor, hasFullShot, isEmbeddable, … (reads the filesystem — never import from a client component)
 lib/embeddable.json  Which live sites allow framing, written by `npm run check:embeds`; read by isEmbeddable()
 lib/sky.ts           The sky's canvas: fireflies that gather into AI marks, signals over the plain; loaded when idle
-lib/ai-marks.ts      Brand marks as single-colour paths (Claude, OpenAI, n8n, MCP, Groq, Qwen, Google, WordPress), drawn by components/ui/ai-mark.tsx
+lib/ai-marks.ts      Brand marks as single-colour paths (Claude, OpenAI, n8n, MCP, Groq, Qwen, Gemini, Google, WordPress), drawn by components/ui/ai-mark.tsx
 lib/motion-tokens.ts Durations, easings, distances, springs (mirrored as --dur-* / --ease-* in globals.css)
 lib/view-transition.ts Pure click rules and transition names for components/ui/view-transitions.tsx
 lib/motion-features.ts, lib/motion-dom-animation.ts  Lazy-load motion's domAnimation features for <LazyMotion>
